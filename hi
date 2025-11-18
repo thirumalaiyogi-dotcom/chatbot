@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fun AI Chatbox</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #ece5dd; display: flex; justify-content: center; align-items: center; height: 100vh; }
+  .chat-container { width: 350px; height: 500px; background: #fff; border-radius: 10px; display: flex; flex-direction: column; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+  .chat-box { flex: 1; padding: 10px; overflow-y: auto; }
+  .chat-input { display: flex; border-top: 1px solid #ccc; }
+  .chat-input input { flex: 1; padding: 10px; border: none; outline: none; border-radius: 0 0 0 10px; }
+  .chat-input button { padding: 10px; border: none; background: #128C7E; color: #fff; cursor: pointer; border-radius: 0 0 10px 0; }
+  .message { margin: 5px 0; padding: 8px 12px; border-radius: 15px; max-width: 80%; clear: both; }
+  .user { background: #dcf8c6; align-self: flex-end; }
+  .ai { background: #f1f0f0; align-self: flex-start; }
+</style>
+</head>
+<body>
+<div class="chat-container">
+  <div id="chatBox" class="chat-box">
+    <div class="message ai">Hi! நான் ஒரு fun AI 😊. பேசலாம்!</div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="userInput" placeholder="Type a message...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+const responses = {
+  "எப்படி இருக்க": [
+    "நான் நன்றாக இருக்கிறேன்! நீங்க எப்படி இருக்கீங்க?",
+    "சூப்பர்! நீங்க சொல்றது கேட்கலாம்",
+    "நன்றாக இருக்கு, உங்களோ?"
+  ],
+  "நலம்": [
+    "அதற்கு நன்றி! 😊",
+    "நான் நன்றாக இருக்கிறேன்",
+    "சரி தான்! நன்றி கேட்க"
+  ],
+  "bye": [
+    "Bye! மறுபடியும் பேசலாம் 👋",
+    "சரி, Bye!",
+    "மீண்டும் சந்திப்போம் 😊"
+  ]
+};
+
+function getResponse(text) {
+  text = text.toLowerCase();
+  for (let key in responses) {
+    if (text.includes(key)) {
+      const options = responses[key];
+      return options[Math.floor(Math.random() * options.length)];
+    }
+  }
+  return "நான் இன்னும் பதில் சொல்ல முடியாது 😅";
+}
+
+function sendMessage() {
+  const input = document.getElementById("userInput");
+  const chatBox = document.getElementById("chatBox");
+  const userText = input.value.trim();
+  if(userText === "") return;
+
+  // User message
+  const userMsg = document.createElement("div");
+  userMsg.className = "message user";
+  userMsg.textContent = userText;
+  chatBox.appendChild(userMsg);
+
+  // AI "thinking" effect
+  const aiMsg = document.createElement("div");
+  aiMsg.className = "message ai";
+  aiMsg.textContent = "Typing...";
+  chatBox.appendChild(aiMsg);
+  chatBox.scrollTop = chatBox.scrollHeight;
+
+  setTimeout(() => {
+    aiMsg.textContent = getResponse(userText);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }, 800); // 0.8 seconds delay for fun
+  input.value = "";
+}
+</script>
+</body>
+</html>
